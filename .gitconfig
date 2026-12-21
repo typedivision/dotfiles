@@ -1,6 +1,5 @@
 [alias]
-    lgr = log --graph --decorate --pretty=oneline --abbrev-commit
-    lga = log --graph --decorate --pretty=oneline --abbrev-commit --all
+    lg = log --graph --decorate --abbrev-commit --date=short --format=format:'%C(yellow)%h%C(auto)%d %C(green)%an %C(blue)%cd %C(dim white)%s'
 
 [diff]
     tool = default-difftool

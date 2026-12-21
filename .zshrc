@@ -21,6 +21,8 @@ export EDITOR="$VISUAL"
 
 alias  ta='tig --all'
 alias  ts='tig status'
+alias rcd='ranger --choosedir="$HOME/.rangerdir"; cd "$(cat ~/.rangerdir)"; pwd'
+alias fzp='fzf --preview '\''[[ $(file --mime {}) =~ binary ]] && echo binary file || (highlight -s division -O xterm256 -l {} || cat {}) 2>/dev/null | head -200'\'
 alias  ag='ag --color-line-number "30;1" --color-path "34;1" --color-match "32;1"'
 alias agx='ag --color-line-number "30;1" --color-path "34;1" --color-match "32;1" --hidden --silent -a'
 alias agt='ag --color-line-number "30;1" --color-path "34;1" --color-match "32;1" --hidden --silent -t'
@@ -28,6 +30,9 @@ alias fdx='fd --follow --hidden --no-ignore --exclude ".git"'
 
 alias vi=nvim
 alias vim=nvim
+alias  bp='bat -p"'
+alias  ta='tig --all'
+alias  ts='tig status'
 
 # Source Prezto.
 if [[ -s "${ZDOTDIR:-$HOME}/.zprezto/init.zsh" ]]; then
@@ -40,3 +45,6 @@ zle_highlight+=(paste:none)
 
 eval $(dircolors -p | sed -r 's/^((CAP|S[ET]|O[TR]|M|E)\w+).*/\1 00/' | dircolors -)
 export GREP_COLORS='mt=01;32'
+
+# added by $(brew --prefix fzf)/install
+[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh

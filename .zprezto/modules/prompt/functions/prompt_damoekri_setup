@@ -22,6 +22,10 @@ prompt_damoekri_precmd() {
   if (( $+functions[git-info] )); then
     git-info
   fi
+  # Get Ruby version information.
+  if (( $+functions[ruby-info] )); then
+    ruby-info
+  fi
 }
 
 function prompt_damoekri_setup {
@@ -32,7 +36,7 @@ function prompt_damoekri_setup {
   # Load required functions.
   autoload -Uz add-zsh-hook
 
-  # Add hook for calling git-info before each command.
+  # Add hook for calling git-info and ruby-info before each command.
   add-zsh-hook precmd prompt_damoekri_precmd
 
   # Tell prezto we can manage this prompt
@@ -51,6 +55,9 @@ function prompt_damoekri_setup {
   zstyle ':prezto:module:git:info:position' format '%F{magenta}%p%f'
   zstyle ':prezto:module:git:info:keys' format \
     'rprompt' ' $(coalesce "%b" "%p" "%c")%s%C%D'
+
+  # Set ruby-info parameters.
+  zstyle ':prezto:module:ruby:info:version' format ' %F{yellow}%v%f'
 
   # Define prompts.
   PROMPT='%F{cyan}${_prompt_damoekri_pwd}%f${git_info:+${(e)git_info}}${editor_info[keymap]} '

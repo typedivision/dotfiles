@@ -47,6 +47,7 @@ set autowrite
 set confirm
 
 ":set mouse=a
+:set mouse=
 
 "" open nerdtree on start
 autocmd StdinReadPre * let s:std_in=1
@@ -167,15 +168,22 @@ nnoremap <leader>r :let &cc = &cc == '' ? '100' : ''<CR>
 
 "" Indentation
 nnoremap <leader>i :call IndentToggle()<cr>
+nnoremap <leader>I :call IndentTab()<cr>
 
 function! IndentToggle()
   if &expandtab
     set expandtab!
-    set shiftwidth=2
+    set shiftwidth=4
   else
     set expandtab
-    set shiftwidth=4
+    set shiftwidth=2
   endif
+endfunction
+
+function! IndentTab()
+  set expandtab!
+  set shiftwidth=8
+  set tabstop=8
 endfunction
 
 "" Spell check
