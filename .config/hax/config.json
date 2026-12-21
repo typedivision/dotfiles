@@ -1,0 +1,11 @@
+{
+  "presets": {
+    "review": {
+      "description": "code review: reads and verifies the change, reports prioritized findings",
+      "provider": "ollama",
+      "effort": "high",
+      "system_prompt_append": "@prompts/review.md",
+      "tint": "rose"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "extends": "default",
+  "meta": {
+    "name": "coding",
+    "version": "1.0.0",
+    "description": "hax coding agent"
+  },
+  "workdir": {
+    "access": "readwrite"
+  },
+  "filesystem": {
+    "read": ["$XDG_CONFIG_HOME/hax"],
+    "allow": ["$XDG_STATE_HOME/hax", "$XDG_CACHE_HOME/hax"],
+    "read_file": ["$HOME/.gitconfig"]
+  },
+  "network": {
+    "network_profile": "developer",
+    "allow_domain": ["opencode.ai"],
+    "open_port": [11434, 3030]
+  },
+  "unsafe_macos_seatbelt_rules": ["(allow user-preference-read)"]
+}

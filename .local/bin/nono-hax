@@ -1,0 +1,5 @@
+#!/usr/bin/env sh
+
+export OPENCODE_API_KEY=$(cat ~/.secrets/opencode-go)
+
+exec nono run --profile coding --allow-cwd --no-audit -- hax $*
