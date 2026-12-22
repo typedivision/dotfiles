@@ -5,17 +5,41 @@
     "version": "1.0.0",
     "description": "hax coding agent"
   },
+  "groups": {
+    "include": [
+      "git_config",
+      "python_runtime",
+      { "name": "user_caches_linux", "when": "linux" },
+      { "name": "linux_sysfs_read", "when": "linux" },
+      { "name": "homebrew_linux", "when": "linux" },
+      "unlink_protection"
+    ]
+  },
+  "security": {
+    "signal_mode": "isolated",
+    "capability_elevation": false
+  },
   "workdir": {
     "access": "readwrite"
   },
   "filesystem": {
-    "read": ["$XDG_CONFIG_HOME/hax"],
-    "allow": ["$XDG_STATE_HOME/hax", "$XDG_CACHE_HOME/hax"],
-    "read_file": ["$HOME/.gitconfig"]
+    "allow": [
+      "/tmp",
+      "$XDG_STATE_HOME/hax", "$XDG_CACHE_HOME/hax",
+      "$XDG_STATE_HOME/nvim"
+    ],
+    "read": [
+      "$XDG_CONFIG_HOME/hax",
+      "$XDG_CONFIG_HOME/nvim", "$XDG_DATA_HOME/nvim"
+    ],
+    "read_file": [
+      "$HOME/.vimrc_background",
+      "$HOME/.NERDTreeBookmarks"
+    ]
   },
   "network": {
     "network_profile": "developer",
-    "allow_domain": ["opencode.ai"],
+    "allow_domain": ["mistral.ai"],
     "open_port": [11434, 3030]
   },
   "unsafe_macos_seatbelt_rules": ["(allow user-preference-read)"]
